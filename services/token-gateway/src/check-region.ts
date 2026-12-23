@@ -1,8 +1,6 @@
-// Aura — idlayer
-
-// check-region.ts — returns ONLY a coarse region: "US" / "EU" / etc. No city, ever.
-
-export async function checkRegion(token: string): Promise<{ region: string }> {
-  // TODO: verify token signature + revocation, then read the claim
-  throw new Error("not implemented");
+// check-region.ts — ONLY a coarse region. No city, ever.
+import { checkAura, type CheckDeps } from "./check-aura.ts";
+export async function checkRegion(token: string, deps: CheckDeps = {}): Promise<{ valid: boolean; region: string | null }> {
+  const r = await checkAura(token, deps);
+  return { valid: r.valid, region: r.valid ? (r.region ?? null) : null };
 }

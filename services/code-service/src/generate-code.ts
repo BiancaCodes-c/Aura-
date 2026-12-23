@@ -1,7 +1,6 @@
-const codes=new Map<string,{sub:string;exp:number}>();
-export function generateCode(sub:string){
-  const code=String(Math.floor(100000+Math.random()*900000));
-  codes.set(code,{sub,exp:Date.now()+60000});
-  return code;
+// generate-code.ts — a 6-digit code, expires in 60 seconds.
+import { getDefaultCodeStore, type CodeClaims } from "./store.ts";
+export async function generateCode(sub: string, claims: CodeClaims):
+  Promise<{ code: string; expiresInSeconds: number }> {
+  return getDefaultCodeStore().generate(sub, claims);
 }
-export function getCode(code:string){ return codes.get(code); }

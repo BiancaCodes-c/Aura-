@@ -1,0 +1,46 @@
+# Aura small deploy: one region, two containers, no Kubernetes.
+# identity-core is NEVER published to the host. Only the gateway is.
+# Copy .env.example to .env and fill real values locally. Never commit .env.
+services:
+  identity-core:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile
+    environment:
+      AURA_ENTRY: services/identity-core/src/index.ts
+      IDENTITY_CORE_PORT: "4100"
+      IDENTITY_CORE_HOST: "0.0.0.0"
+      AURA_INTERNAL_TOKEN: "${AURA_INTERNAL_TOKEN:?set AURA_INTERNAL_TOKEN in .env}"
+      AURA_KEYRING_PATH: /data/keyring.json
+      AURA_BLOCKLIST_PATH: /data/blocklist.json
+      AURA_AUDIT_LOG_PATH: /data/audit-core.jsonl
+      RAW_ID_RETENTION_SECONDS: "60"
+    volumes:
+      - aura-core-data:/data
+    # no ports: internal only, reachable by gateway on the compose network
+    restart: unless-stopped
+
+  token-gateway:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile
+    environment:
+      AURA_ENTRY: services/token-gateway/src/index.ts
+      TOKEN_GATEWAY_PORT: "4200"
+      TOKEN_GATEWAY_HOST: "0.0.0.0"
+      AURA_CORE_URL: http://identity-core:4100
+      AURA_INTERNAL_TOKEN: "${AURA_INTERNAL_TOKEN:?set AURA_INTERNAL_TOKEN in .env}"
+      AURA_API_KEYS: "${AURA_API_KEYS:?set AURA_API_KEYS in .env}"
+      AURA_AUDIT_LOG_PATH: /data/audit-gateway.jsonl
+      AURA_RATE_LIMIT_PER_MIN: "100"
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - aura-gateway-data:/data
+    depends_on:
+      - identity-core
+    restart: unless-stopped
+
+volumes:
+  aura-core-data:
+  aura-gateway-data:

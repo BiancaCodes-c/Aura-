@@ -1,0 +1,10 @@
+{
+  "name": "@aura/sdk-react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aura React button: proof, not data.",
+  "exports": { ".": "./src/AuraButton.tsx" },
+  "peerDependencies": { "react": ">=18" },
+  "scripts": { "test": "node --test tests/" }
+}

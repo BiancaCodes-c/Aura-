@@ -1,1 +1,12 @@
-{"name":"@aura/identity-core","version":"0.1.0","main":"src/index.ts"}
+{
+  "name": "@aura/identity-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

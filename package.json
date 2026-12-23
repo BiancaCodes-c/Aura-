@@ -1,0 +1,13 @@
+{
+  "name": "aura",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aura identity layer: proof, not data. Local scaffold, simulated verifier.",
+  "scripts": {
+    "test": "node --test \"services/identity-core/tests/*.test.ts\" \"tests/unit/*.test.ts\" \"tests/integration/*.test.ts\" \"tests/attack-sim/*.test.ts\" \"packages/sdk-js/tests/*.test.ts\" \"packages/sdk-react/tests/*.test.ts\"",
+    "start:core": "node services/identity-core/src/index.ts",
+    "start:gateway": "node services/token-gateway/src/index.ts"
+  },
+  "engines": { "node": ">=22" }
+}

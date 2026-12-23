@@ -1,6 +1,7 @@
-FROM node:20-alpine
+# Use the shared small-deploy image instead: infra/docker/Dockerfile
+# with AURA_ENTRY=services/token-gateway/src/index.ts (see docker-compose.yml).
+FROM node:22-alpine
 WORKDIR /app
-COPY package.json ./
-RUN npm install
-COPY src ./src
-CMD ["node","src/index.ts"]
+COPY . .
+EXPOSE 4200
+CMD ["node", "src/index.ts"]

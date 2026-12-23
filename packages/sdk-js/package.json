@@ -1,0 +1,10 @@
+{
+  "name": "@aura/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aura client: proof, not data. Yes/no human and age checks.",
+  "exports": { ".": "./src/index.ts", "./verifyUser": "./src/verifyUser.ts" },
+  "scripts": { "test": "node --test tests/" },
+  "engines": { "node": ">=22" }
+}
